@@ -1,0 +1,62 @@
+/* Fireworks belong to the illustration, not the controls. */
+.scene-ending .scene-art > .fireworks { position: absolute; z-index: 3; inset: 0 0 35%; height: auto; margin: 0; background: transparent; pointer-events: none; }
+
+/* Brighten the sky independently of the book and the message. */
+.scene-ending .scene-art::after {
+  content: ""; position: absolute; z-index: 2; inset: 0 0 35%; pointer-events: none;
+  background: linear-gradient(to bottom, #c5dcd7 0%, #f5deb4 72%, transparent 100%);
+  opacity: 0; transition: opacity 700ms ease;
+}
+.scene-ending.is-quiet .scene-art::after { opacity: 1; }
+.scene-ending { transition: background-color 700ms ease; }
+.scene-ending.is-quiet { background-color: #faf3e4; }
+.quiet-button { position: relative; padding-right: 112px; }
+.quiet-dawn { position: absolute; right: 5px; top: 3px; bottom: 3px; width: 100px; overflow: hidden; border-radius: 2px; background: linear-gradient(#a5c7cd, #f4d7a7 74%, #9aab91 75%); pointer-events: none; animation: dawn-light 700ms ease-out both; }
+.quiet-dawn span { position: absolute; left: 40%; bottom: 21%; width: 23px; height: 23px; border-radius: 50%; background: #f8e8bd; }
+@keyframes dawn-light { from { opacity: .35; } to { opacity: 1; } }
+
+/* Decorative objects remain if every image request fails. */
+.art-fallback { display: none; position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#a9c3c4 0 58%, #c7a083 58%); }
+.scene-image[hidden] + .art-fallback { display: block; }
+.fallback-sky { position: absolute; left: 12%; top: 9%; width: 40%; height: 48%; border: 7px solid #eee0ca; background: linear-gradient(#aecbd0, #f3dcad); box-shadow: 0 4px 8px #17283d22; }
+.fallback-object { position: absolute; left: 20%; bottom: 13%; width: 55%; height: 33%; border-radius: 3px 3px 12px 12px; background: linear-gradient(90deg, #fff8e9 49%, #c3b199 50%, #fff8e9 51%); box-shadow: 0 6px #b9a78d; transform: rotate(-4deg); }
+.fallback-detail { position: absolute; left: 20%; bottom: 19%; width: 27%; height: 2px; background: #d1c0a8; box-shadow: 0 9px #d1c0a8, 0 18px #d1c0a8; transform: rotate(-4deg); }
+.art-fallback .fish { left: 65%; bottom: 36%; }
+.scene-cover .art-fallback { background: linear-gradient(145deg, #223a50 0 58%, #715746 58%); }
+.scene-cover .fallback-sky { border: 0; border-radius: 50%; width: 22%; height: 29%; left: 70%; background: #dfbc83; opacity: .7; }
+.scene-cover .fallback-object { left: 31%; bottom: 15%; width: 39%; height: 65%; background: #243f58; border: 2px solid #bca47e; border-left: 12px solid #17283d; box-shadow: 5px 8px #152638; }
+.scene-cover .fallback-detail { left: 40%; bottom: 50%; width: 22%; background: #bea780; box-shadow: 0 9px #bea780; }
+.scene-review .fallback-object { width: 46%; left: 29%; height: 55%; background: #fff8e9; border-radius: 1px; box-shadow: 6px 6px #dfd1bb, 12px 12px #fff8e9; }
+.scene-movie .art-fallback { background: linear-gradient(#a1c5c4, #376477); }
+.scene-movie .fallback-sky { border: 0; box-shadow: none; background: #e3e6c4; opacity: .3; transform: skew(-24deg); }
+.scene-movie .fallback-object, .scene-movie .fallback-detail { display: none; }
+/* The ticket sits between the envelope's back and front; the flap hinges at the top. */
+.scene-movie .envelope-art { left: 30%; bottom: 10%; width: 40%; height: 29%; background: #729b98; }
+.scene-movie .envelope-art::after { content: none; }
+.ticket-window { position: absolute; z-index: 1; inset: -220% 0 0; overflow: hidden; pointer-events: none; }
+.scene-movie .ticket { position: absolute; inset: auto auto 31.25% 15%; width: 70%; height: auto; aspect-ratio: 666 / 1000; background: #fffaf1; border: 1px solid #e0d2ba; transform: translateY(100%); transition: transform 320ms 140ms ease-out; }
+.scene-movie .ticket img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.scene-movie .ticket img[hidden] { display: none; }
+.scene-movie .revealed .ticket { transform: translateY(20%); }
+.envelope-front { position: absolute; z-index: 2; inset: 0; background: linear-gradient(145deg, #d4e4db, #a9c7bf); clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%); }
+.envelope-flap { position: absolute; z-index: 3; inset: 0; background: #c6dad2; clip-path: polygon(0 0, 50% 55%, 100% 0); transform-origin: center top; transition: transform 180ms ease-in, z-index 0s 90ms; }
+.scene-movie .envelope-art .fish { z-index: 4; top: 32%; right: -12px; }
+.revealed .envelope-flap { z-index: 0; transform: scaleY(-1); }
+@media (prefers-reduced-motion: reduce) {
+  .scene-movie .ticket, .envelope-flap { transition: none; }
+}
+.scene-faith .art-fallback { background: linear-gradient(#354e68 0%, #c2cbbd 65%, #668f9a 66%); }
+.scene-faith .fallback-sky { border: 0; box-shadow: none; background: #eed2a1; opacity: .38; clip-path: polygon(100% 40%, 0 0, 0 100%); left: 42%; top: 24%; }
+.scene-faith .fallback-object { left: 37%; bottom: 21%; width: 14%; height: 48%; background: #f6efe2; clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%); border-radius: 0; box-shadow: none; transform: none; }
+.scene-faith .fallback-detail { left: 39%; bottom: 62%; width: 10%; height: 7%; background: #d6a66b; box-shadow: none; }
+.scene-new-year .fallback-object { left: 8%; width: 35%; height: 24%; background: #29445c; border: 2px solid #d6c19b; }
+.scene-new-year .fallback-detail { display: none; }
+.scene-ending .art-fallback { background: linear-gradient(#354e68 0%, #d9c39c 65%, #b39478 65%); }
+
+/* Lightweight entrances never gate navigation. */
+.scene-review .scene-art, .scene-faith .scene-art, .scene-today .scene-art { transform-origin: left center; animation: paper-enter 500ms ease-out both; }
+.scene-movie .scene-art { animation: envelope-enter 400ms ease-out both; }
+.scene-reflection .scene-art, .scene-new-year .scene-art, .scene-ending .scene-art { animation: light-enter 450ms ease-out both; }
+@keyframes paper-enter { from { opacity: 0; transform: translateX(12px) scaleX(.92); } to { opacity: 1; transform: none; } }
+@keyframes envelope-enter { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes light-enter { from { opacity: 0; filter: brightness(1.18); } to { opacity: 1; filter: brightness(1); } }
